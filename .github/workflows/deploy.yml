@@ -1,0 +1,21 @@
+name: Deploy to EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy files to Nginx
+        run: |
+          rsync -av --delete --exclude='.git' --exclude='.github' ./ /var/www/html/
+
+      - name: Reload Nginx
+        run: sudo systemctl reload nginx
